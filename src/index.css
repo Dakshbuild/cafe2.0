@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-cream: #f4ede1;
+    --color-charcoal: #24211d;
+    --color-gold: #b8934f;
+    --color-gold-glow: rgba(184, 147, 79, 0.25);
+    --color-surface: #eae0d0;
+    --color-surface-trans: rgba(244, 237, 225, 0.72);
+    --color-card-border: rgba(36, 33, 29, 0.08);
+    --font-serif: "Fraunces", Georgia, serif;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  .dark {
+    --color-cream: #13110f;
+    --color-charcoal: #f4ede1;
+    --color-gold: #d9a05b;
+    --color-gold-glow: rgba(217, 160, 91, 0.25);
+    --color-surface: #1d1a16;
+    --color-surface-trans: rgba(19, 17, 15, 0.78);
+    --color-card-border: rgba(244, 237, 225, 0.12);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    margin: 0;
+    padding: 0;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--font-serif);
+    font-feature-settings: "liga" 1, "dlig" 1;
+  }
+}
+
+/* Static Film Grain Overlay */
+.film-grain {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+
+.dark .film-grain {
+  opacity: 0.055;
+  mix-blend-mode: screen;
+}
+
+/* Ambient Gradient Mesh (max 3 blobs) */
+.ambient-gradient-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0.6;
+}
+
+.ambient-blob-1 {
+  position: absolute;
+  top: -15%;
+  left: 10%;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 147, 79, 0.14) 0%, transparent 70%);
+  filter: blur(80px);
+  animation: blob-float-1 22s ease-in-out infinite alternate;
+}
+
+.ambient-blob-2 {
+  position: absolute;
+  top: 40%;
+  right: -10%;
+  width: 55vw;
+  height: 55vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(217, 160, 91, 0.10) 0%, transparent 68%);
+  filter: blur(95px);
+  animation: blob-float-2 28s ease-in-out infinite alternate;
+}
+
+.ambient-blob-3 {
+  position: absolute;
+  bottom: -10%;
+  left: 25%;
+  width: 45vw;
+  height: 45vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(184, 147, 79, 0.12) 0%, transparent 70%);
+  filter: blur(90px);
+  animation: blob-float-3 25s ease-in-out infinite alternate;
+}
+
+@keyframes blob-float-1 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(6vw, 8vh) scale(1.08); }
+}
+@keyframes blob-float-2 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-8vw, -6vh) scale(0.94); }
+}
+@keyframes blob-float-3 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(5vw, -7vh) scale(1.05); }
+}
+
+/* Liquid Glass Kit */
+.liquid-glass {
+  background: var(--color-surface-trans);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 
+    0 12px 36px -10px rgba(0, 0, 0, 0.08),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.04);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark .liquid-glass {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 
+    0 16px 40px -12px rgba(0, 0, 0, 0.4),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -1px 1px 0 rgba(0, 0, 0, 0.2);
+}
+
+.liquid-glass-lens {
+  filter: url('#liquid-subtle');
+}
+
+/* Hover elevation */
+.hover-lift {
+  transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -15px rgba(36, 33, 29, 0.14);
+}
+.dark .hover-lift:hover {
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+}
+
+/* Magnetic Button Base */
+.magnetic-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Editorial Fluid Type Helpers */
+.text-fluid-hero {
+  font-size: clamp(2.75rem, 8vw, 7.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.text-fluid-display {
+  font-size: clamp(2.1rem, 5.5vw, 4.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.text-fluid-section {
+  font-size: clamp(1.6rem, 3.8vw, 3rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--color-gold);
+}
+
+/* Image filter grade for consistent tonal unity */
+.editorial-grade {
+  filter: contrast(1.02) saturate(0.96) brightness(0.98);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s ease;
+}
+.editorial-grade:hover {
+  filter: contrast(1.05) saturate(1.02) brightness(1.02);
+}
+
+
+@keyframes cursorRipple {
+  0% {
+    width: 0px;
+    height: 0px;
+    opacity: 0.9;
+    border-width: 2px;
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    width: 60px;
+    height: 60px;
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.animate-cursor-ripple {
+  animation: cursorRipple 0.55s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+}
+
+/* Reduced Motion Mode */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ambient-blob-1, .ambient-blob-2, .ambient-blob-3 {
+    animation: none !important;
+  }
+}
+body.reduce-motion *, body.reduce-motion ::before, body.reduce-motion ::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+body.reduce-motion .ambient-blob-1,
+body.reduce-motion .ambient-blob-2,
+body.reduce-motion .ambient-blob-3 {
+  animation: none !important;
+}

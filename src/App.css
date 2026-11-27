@@ -1,0 +1,6 @@
+/* App-specific utility classes */
+.page-container {
+  min-height: 100vh;
+  position: relative;
+  z-index: 10;
+}

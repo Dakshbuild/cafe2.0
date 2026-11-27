@@ -96,6 +96,11 @@ export default function Footer() {
                   <span>Barista & Ledger Portal</span> <ArrowUpRight className="w-3 h-3 opacity-80" />
                 </Link>
               </li>
+              <li>
+                <Link to="/integrity-log" className="text-emerald-700 dark:text-emerald-400 hover:underline transition-colors inline-flex items-center gap-1.5 font-mono text-xs font-semibold">
+                  <span>AI Integrity & Ethics Log</span> <ArrowUpRight className="w-3 h-3 opacity-80" />
+                </Link>
+              </li>
             </ul>
           </div>
 

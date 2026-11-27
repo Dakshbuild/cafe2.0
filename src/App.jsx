@@ -22,6 +22,7 @@ import Gallery from './pages/Gallery';
 import Journal from './pages/Journal';
 import Reserve from './pages/Reserve';
 import Admin from './pages/Admin';
+import IntegrityLog from './pages/IntegrityLog';
 import NotFound from './pages/NotFound';
 
 function ScrollToTop() {
@@ -39,6 +40,7 @@ function ScrollToTop() {
       '/reserve': 'Table Reservations & Sanctuary Access — ATELIER KŌHĪ',
       '/visit': 'Visit & Directions — ATELIER KŌHĪ',
       '/admin': 'Barista & Sanctuary Ledger — ATELIER KŌHĪ',
+      '/integrity-log': 'AI Usage & Academic Integrity Log — ATELIER KŌHĪ',
     };
 
     document.title = routeTitles[pathname] || 'ATELIER KŌHĪ — 2026 Sanctuary';
@@ -120,6 +122,7 @@ function MainLayout() {
           <Route path="/reserve" element={<Reserve />} />
           <Route path="/visit" element={<Reserve />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/integrity-log" element={<IntegrityLog />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
